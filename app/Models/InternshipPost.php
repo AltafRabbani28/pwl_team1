@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\StoredFileCleanup;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,25 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class InternshipPost extends Model
 {
+    protected static function booted(): void
+    {
+        static::deleting(function (self $post): void {
+            $resumes = $post->applications()
+                ->whereNotNull('resume_file')
+                ->pluck('resume_file')
+                ->all();
+            $portfolios = $post->applications()
+                ->whereNotNull('portfolio_file')
+                ->pluck('portfolio_file')
+                ->all();
+
+            StoredFileCleanup::stage($post, resumes: $resumes, portfolios: $portfolios);
+        });
+
+        static::deleted(function (self $post): void {
+            StoredFileCleanup::flush($post);
+        });
+    }
     protected $fillable = [
         'company_id',
         'title',
@@ -73,6 +93,10 @@ class InternshipPost extends Model
 
     public function acceptedCount(): int
     {
+        if (array_key_exists('accepted_count', $this->attributes)) {
+            return (int) $this->attributes['accepted_count'];
+        }
+
         return $this->applications()->where('status', Application::STATUS_ACCEPTED)->count();
     }
 

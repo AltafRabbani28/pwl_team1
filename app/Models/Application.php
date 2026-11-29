@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\StoredFileCleanup;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,12 +13,28 @@ class Application extends Model
     public const STATUS_ACCEPTED = 'accepted';
     public const STATUS_REJECTED = 'rejected';
 
+    protected static function booted(): void
+    {
+        static::deleting(function (self $application): void {
+            StoredFileCleanup::stage(
+                $application,
+                resumes: [$application->resume_file],
+                portfolios: [$application->portfolio_file],
+            );
+        });
+
+        static::deleted(function (self $application): void {
+            StoredFileCleanup::flush($application);
+        });
+    }
+
     protected $fillable = [
         'student_id',
         'post_id',
         'application_date',
         'status',
         'resume_file',
+        'portfolio_file',
         'portfolio_url',
         'notes',
         'rejection_reason',
