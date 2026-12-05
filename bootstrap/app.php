@@ -19,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
+
         // Alias middleware pembatas peran: ->middleware('role:admin')
         $middleware->alias([
             'role' => EnsureRole::class,

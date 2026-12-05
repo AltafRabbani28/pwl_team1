@@ -1,0 +1,10 @@
+.git
+node_modules
+vendor
+.env
+.env.backup
+.env.production
+public/build
+public/storage
+storage/logs/*
+docs
