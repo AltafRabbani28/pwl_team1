@@ -31,15 +31,22 @@
                     </p>
                 </div>
 
-                <!-- Right Column: Illustration -->
-                <div class="lg:col-span-6 relative flex justify-center lg:justify-end min-h-[280px] sm:min-h-[380px]">
-                    <div class="absolute inset-0 rounded-[48%_0_42%_8%] bg-gradient-to-br from-emerald-100 via-teal-100 to-teal-200/70 opacity-90"></div>
-                    <div class="absolute inset-0 rounded-[48%_0_42%_8%] bg-[url('/images/about-building.png')] bg-cover bg-center opacity-70 mix-blend-multiply"></div>
-                    <div class="relative w-full max-w-[540px] self-end">
-                        <div class="overflow-hidden">
-                            <img src="{{ asset('images/hero-students.png') }}"
-                                 alt="Siswa PKLoka"
-                                 class="mx-auto w-[74%] max-h-[380px] object-contain object-bottom drop-shadow-xl transform hover:scale-[1.02] transition-transform duration-300">
+                <!-- Right Column: Foto Gedung SMKN 4 Bandar Lampung -->
+                <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[560px]">
+                        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-emerald-200/60 via-teal-100/70 to-teal-200/50 blur-lg pointer-events-none"></div>
+                        <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-teal-950/10 border-4 border-white ring-1 ring-teal-200/80 bg-white">
+                            <img src="{{ asset('images/smkn4-bandar-lampung.jpg') }}"
+                                 alt="Gedung {{ config('pkloka.school_name') }}"
+                                 class="w-full aspect-[3/2] object-cover object-center transform hover:scale-[1.02] transition-transform duration-500">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07261D]/85 via-[#07261D]/35 to-transparent px-5 pt-10 pb-4">
+                                <p class="text-white text-sm font-extrabold tracking-tight">
+                                    {{ config('pkloka.school_name') }}
+                                </p>
+                                <p class="text-teal-100 text-[11px] font-medium">
+                                    Portal Resmi Praktik Kerja Lapangan (PKL)
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -113,39 +120,36 @@
     <!-- SECTION TENTANG PKLOKA -->
     <section id="tentang" class="py-10 bg-gradient-to-b from-white via-[#F4F9F6] to-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-5 relative">
-                    <div class="relative h-52 sm:h-60 rounded-[36%_16%_16%_16%] shadow-xl shadow-teal-900/5 overflow-hidden border border-teal-100">
-                        <img src="{{ asset('images/about-building.png') }}"
-                             alt="Gedung {{ config('pkloka.school_name') }}"
-                             class="w-full h-full object-cover">
+            <div class="bg-white rounded-3xl border border-teal-100 shadow-sm p-6 sm:p-8 lg:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-100 text-[#0F4C3A] text-xs font-bold">
+                            Tentang PKLoka
+                        </div>
+
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Solusi Digital Pengelolaan PKL untuk {{ config('pkloka.school_name') }}
+                        </h2>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            PKLoka dirancang untuk memudahkan proses pencarian, pendaftaran, seleksi, dan pelaporan Praktik Kerja Lapangan secara terstruktur, transparan, dan bebas penumpukan pendaftaran.
+                        </p>
                     </div>
-                </div>
 
-                <div class="lg:col-span-5 space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal-100 text-[#0F4C3A] text-xs font-bold">
-                        Tentang PKLoka
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="p-3.5 rounded-2xl bg-[#F4F9F6] border border-teal-100/80 flex items-start gap-3">
+                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span>
+                            <span class="text-xs font-semibold text-slate-700 leading-relaxed">Terintegrasi untuk Siswa, Perusahaan, dan Sekolah</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#F4F9F6] border border-teal-100/80 flex items-start gap-3">
+                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span>
+                            <span class="text-xs font-semibold text-slate-700 leading-relaxed">Penguncian otomatis saat siswa diterima PKL</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-[#F4F9F6] border border-teal-100/80 flex items-start gap-3">
+                            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span>
+                            <span class="text-xs font-semibold text-slate-700 leading-relaxed">Keamanan berbasis peran &amp; penyimpanan berkas privat</span>
+                        </div>
                     </div>
-
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                        Solusi Digital Pengelolaan PKL untuk {{ config('pkloka.school_name') }}
-                    </h2>
-
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        PKLoka dirancang untuk memudahkan proses pencarian, pendaftaran, seleksi, dan pelaporan Praktik Kerja Lapangan secara terstruktur, transparan, dan bebas penumpukan pendaftaran.
-                    </p>
-
-                    <div class="lg:hidden space-y-2 pt-2">
-                        <p class="flex items-start gap-2.5 text-xs font-semibold text-slate-700"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span><span>Terintegrasi untuk Siswa, Perusahaan, dan Sekolah</span></p>
-                        <p class="flex items-start gap-2.5 text-xs font-semibold text-slate-700"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span><span>Penguncian otomatis saat siswa diterima PKL</span></p>
-                        <p class="flex items-start gap-2.5 text-xs font-semibold text-slate-700"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span><span>Akses aman dengan pembagian peran dan penyimpanan CV privat</span></p>
-                    </div>
-                </div>
-
-                <div class="hidden lg:block lg:col-span-2 border-l border-teal-200 pl-6 space-y-4 text-xs text-slate-700">
-                    <p class="flex items-start gap-2.5"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span><span>Terintegrasi untuk Siswa, Perusahaan, dan Sekolah</span></p>
-                    <p class="flex items-start gap-2.5"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span><span>Penguncian otomatis saat siswa diterima PKL</span></p>
-                    <p class="flex items-start gap-2.5"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0F4C3A] text-white text-[10px]">✓</span><span>Keamanan berbasis peran &amp; penyimpanan berkas privat</span></p>
                 </div>
             </div>
         </div>
