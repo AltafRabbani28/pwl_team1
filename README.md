@@ -1,59 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PKLoka
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi Pengelolaan Praktik Kerja Lapangan (PKL) berbasis web menggunakan Laravel untuk **SMKN 4 Bandar Lampung**. Aplikasi ini menghubungkan tiga peran pengguna: **Admin Sekolah**, **Perusahaan (Mitra)**, dan **Siswa**.
 
-## About Laravel
+Proyek ini dibuat untuk memenuhi tugas besar mata kuliah **Pemrograman Web Lanjut**, Program Studi S1 Sistem Informasi, Jurusan Ilmu Komputer, FMIPA Universitas Lampung (2026).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Dosen Pengampu:**
+1. M. Iqbal Parabi, S.Si., M.T.
+2. Muhammad Ikhsan, S.Kom., M.Cs.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Anggota Kelompok 1:**
+| No | Nama | NPM | Bagian |
+|:--:|---|:--:|---|
+| 1 | Agnes Pusvita Sari | 2417052022 | Arsitektur, Autentikasi, RBAC, Layout & Landing Page |
+| 2 | M. Altaf Rabbani | 2457052010 | Modul Admin Sekolah & Seeder |
+| 3 | Salsabila Eka Putri | 2417052015 | Modul Siswa & Akses Berkas CV/Portofolio |
+| 4 | Michela Irena Hutama | 2417052009 | Modul Perusahaan (Mitra) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Admin Sekolah (`/admin`)
+- Verifikasi pendaftaran akun perusahaan mitra (setujui atau tolak dengan alasan).
+- Kelola data siswa (tambah, edit, hapus, reset kata sandi, dan ekspor rekap penempatan ke CSV).
+- Pantau seluruh lowongan PKL dan daftar pengajuan lamaran siswa.
+- Dashboard ringkasan penempatan: statistik umum, tabel rekap penempatan bulanan per semester, persentase status lamaran, dan penyerapan siswa per jurusan.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Perusahaan / Mitra (`/company`)
+- Registrasi akun perusahaan secara mandiri (menunggu persetujuan admin).
+- Kelola profil instansi beserta logo perusahaan.
+- Kelola lowongan PKL (judul posisi, jurusan tujuan, kuota, dan batas akhir pendaftaran).
+- Seleksi pelamar: lihat profil dan berkas CV/portofolio siswa, lalu terima atau tolak pelamar. Saat siswa diterima, sistem memeriksa kuota dalam transaksi database (`lockForUpdate`) dan otomatis membatalkan lamaran `pending` lain milik siswa tersebut.
 
-## Laravel Sponsors
+### 3. Siswa (`/student`)
+- Masuk menggunakan **email atau NISN**, serta fitur lupa/reset kata sandi.
+- Lihat lowongan PKL dari perusahaan terverifikasi yang difilter sesuai jurusan siswa (8 kompetensi keahlian).
+- Kirim lamaran disertai berkas CV/portofolio PDF yang disimpan di penyimpanan privat.
+- Pantau status lamaran (`Menunggu`, `Diterima`, `Ditolak`) dan ubah data profil siswa.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Teknologi yang Digunakan
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP 8.2+ (diuji di PHP 8.3)
+- Laravel 12
+- PostgreSQL 14+
+- Tailwind CSS v4 & Vite
+- PHPUnit untuk pengujian fitur
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Cara Menjalankan Proyek
 
-## Code of Conduct
+1. **Clone repositori dan pasang dependensi**
+   ```bash
+   git clone https://github.com/agnespusvitasari18/pwl_team1.git
+   cd pwl_team1
+   composer install
+   npm install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Atur konfigurasi `.env`**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Buat database `pkloka` di PostgreSQL, lalu sesuaikan koneksi database di `.env`:
+   ```env
+   DB_CONNECTION=pgsql
+   DB_HOST=127.0.0.1
+   DB_PORT=5432
+   DB_DATABASE=pkloka
+   DB_USERNAME=postgres
+   DB_PASSWORD=
+   ```
 
-## Security Vulnerabilities
+3. **Jalankan migrasi, seeder, dan storage link**
+   ```bash
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Build aset frontend dan jalankan server**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Buka di browser: `http://127.0.0.1:8000`
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Demo
+
+Kata sandi semua akun demo adalah `password`.
+
+| Peran | Email / NISN | Keterangan |
+|---|---|---|
+| Admin | `admin@pkloka.test` | Admin SMKN 4 Bandar Lampung |
+| Perusahaan (Disetujui) | `tech@solusi.test` | PT Solusi Teknologi Nusantara |
+| Perusahaan (Menunggu) | `info@logistikniaga.test` | Menunggu verifikasi admin |
+| Perusahaan (Ditolak) | `cs@berkahjaya.test` | Ditolak dengan alasan |
+| Siswa (Diterima) | `ahmad@siswa.test` / `0061234501` | Ahmad Fauzan (sudah diterima PKL) |
+| Siswa (Menunggu) | `siti@siswa.test` / `0061234502` | Siti Nurhaliza (status menunggu) |
+| Siswa (Belum Melamar) | `bima@siswa.test` / `0061234505` | Bima Sakti (siap uji melamar) |
+
+---
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Untuk menjalankan tes konkurensi PostgreSQL (`tests/Feature/PostgreSqlConcurrencyTest.php`), siapkan database tambahan bernama `pkloka_test` di PostgreSQL.
