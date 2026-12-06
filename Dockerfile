@@ -19,10 +19,16 @@ FROM base AS final
 COPY . .
 COPY --from=assets /app/public/build ./public/build
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
-    && chmod +x /usr/local/bin/docker-entrypoint.sh \
+COPY docker-RUN printf "upload_max_filesize=10M\npost_max_size=20M\n" > /usr/local/etc/php/conf.d/uploads.ini
+ENTRYPOINT.sh /usr/local/bin/docker-RUN printf "upload_max_filesize=10M\npost_max_size=20M\n" > /usr/local/etc/php/conf.d/uploads.ini
+ENTRYPOINT.sh
+RUN sed -i 's/\r$//' /usr/local/bin/docker-RUN printf "upload_max_filesize=10M\npost_max_size=20M\n" > /usr/local/etc/php/conf.d/uploads.ini
+ENTRYPOINT.sh \
+    && chmod +x /usr/local/bin/docker-RUN printf "upload_max_filesize=10M\npost_max_size=20M\n" > /usr/local/etc/php/conf.d/uploads.ini
+ENTRYPOINT.sh \
     && APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= composer dump-autoload --optimize --no-dev --no-interaction \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/app/public storage/app/private storage/logs bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
-ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+RUN printf "upload_max_filesize=10M\npost_max_size=20M\n" > /usr/local/etc/php/conf.d/uploads.ini
+ENTRYPOINT ["/usr/local/bin/docker-RUN printf "upload_max_filesize=10M\npost_max_size=20M\n" > /usr/local/etc/php/conf.d/uploads.ini
+ENTRYPOINT.sh"]
